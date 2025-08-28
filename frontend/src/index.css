@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-telegram-bg text-telegram-text;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-telegram-button text-telegram-buttonText px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+  
+  .btn-secondary {
+    @apply bg-telegram-secondaryBg text-telegram-text px-4 py-2 rounded-lg font-medium border border-gray-300 transition-all duration-200 hover:bg-gray-100 active:scale-95;
+  }
+  
+  .card {
+    @apply bg-telegram-secondaryBg rounded-xl p-4 border border-gray-200 backdrop-blur-sm;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-telegram-secondaryBg border border-gray-300 rounded-lg text-telegram-text placeholder-telegram-hint focus:outline-none focus:border-telegram-button transition-colors;
+  }
+  
+  .glass-effect {
+    @apply bg-telegram-secondaryBg backdrop-blur-md border border-gray-200;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-telegram-button to-telegram-link bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}

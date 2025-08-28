@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  telegramId   BigInt   @unique
+  firstName    String
+  lastName     String?
+  username     String?
+  languageCode String?
+  isPremium    Boolean  @default(false)
+  photoUrl     String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  gameSessions GameSession[]
+  leaderboards Leaderboard[]
+
+  @@map("users")
+}
+
+model GameSession {
+  id        String   @id @default(cuid())
+  userId    String
+  gameType  String
+  score     Int      @default(0)
+  duration  Int      @default(0) // in seconds
+  completed Boolean  @default(false)
+  metadata  Json?    // Additional game data
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("game_sessions")
+}
+
+model Leaderboard {
+  id         String   @id @default(cuid())
+  userId     String
+  gameType   String
+  bestScore  Int      @default(0)
+  totalGames Int      @default(0)
+  rank       Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameType])
+  @@map("leaderboards")
+}
+
+model AppLog {
+  id        String   @id @default(cuid())
+  level     String   // info, warn, error, debug
+  message   String
+  context   String?
+  metadata  Json?
+  userId    String?
+  createdAt DateTime @default(now())
+
+  @@map("app_logs")
+}
